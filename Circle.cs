@@ -68,7 +68,10 @@ public static class Cloud
 
 public static class Hub
 {
-    public static string Code => Preferences.Get("code", ""), Me => Preferences.Get("me", ""), Name => Preferences.Get("name", ""), Circle => Preferences.Get("circle", "");
+    public static string Code => Preferences.Get("code", "");
+    public static string Me => Preferences.Get("me", "");
+    public static string Name => Preferences.Get("name", "");
+    public static string Circle => Preferences.Get("circle", "");
     public static bool Joined => Code != "" && Me != "";
     public static List<Doc> Members = new(), Events = new(), Msgs = new();
     public static bool Foreground, ChatOpen; public static event Action Updated;
