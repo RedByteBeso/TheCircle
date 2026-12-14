@@ -1,5 +1,6 @@
 using Microsoft.Maui.Controls.PlatformConfiguration;
 using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;
+using AndroidPlat = Microsoft.Maui.Controls.PlatformConfiguration.Android;
 namespace TheCircle;
 public partial class App : Microsoft.Maui.Controls.Application
 {
@@ -9,7 +10,7 @@ public partial class App : Microsoft.Maui.Controls.Application
     public static Page Main()
     {
         Tabs = new Microsoft.Maui.Controls.TabbedPage { BarBackgroundColor = T.Card, SelectedTabColor = T.Red, UnselectedTabColor = T.Muted, Children = { new HomePage(), new EventsPage(), new ChatPage() } };
-        Tabs.On<Android>().SetToolbarPlacement(ToolbarPlacement.Bottom);
+        Tabs.On<AndroidPlat>().SetToolbarPlacement(ToolbarPlacement.Bottom);
         return new NavigationPage(Tabs) { BarBackgroundColor = T.Bg, BarTextColor = Colors.White };
     }
     public static void Show() => Microsoft.Maui.Controls.Application.Current.Windows[0].Page = Main();

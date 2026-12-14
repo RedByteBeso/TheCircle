@@ -297,7 +297,7 @@ public class CreateEventPage : ContentPage
             Row("Allow voting", vote), Row("Share in group chat", share), Row("Notify members", notify),
             T.B("Create event", async () => {
                 if (string.IsNullOrWhiteSpace(name.Text)) return;
-                var when = new DateTimeOffset((date.Date ?? DateTime.Today).Date + time.Time, TimeZoneInfo.Local.GetUtcOffset((date.Date ?? DateTime.Today).Date + time.Time)).ToUnixTimeMilliseconds();
+                var dt = (date.Date ?? DateTime.Today).Date + (time.Time ?? new TimeSpan(19, 0, 0)); var when = new DateTimeOffset(dt, TimeZoneInfo.Local.GetUtcOffset(dt)).ToUnixTimeMilliseconds();
                 var id = Guid.NewGuid().ToString("N");
                 await Cloud.Put("events/" + id, new() { ["title"] = name.Text, ["desc"] = desc.Text ?? "", ["loc"] = loc.Text ?? "", ["when"] = when, ["remind"] = rem, ["voting"] = vote.IsToggled, ["notify"] = notify.IsToggled, ["by"] = Hub.Me, ["createdAt"] = Hub.Now });
                 if (share.IsToggled) await ChatPage.Send("", id);
